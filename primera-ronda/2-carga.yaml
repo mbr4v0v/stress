@@ -1,0 +1,72 @@
+# Fase 2: carga real de CPU y memoria durante 5 minutos.
+# 6 pods, 2 por worker: hasta 3 de 4 CPU y unos 600 MiB por nodo.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stress-test
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stress-carga
+  namespace: stress-test
+spec:
+  completions: 6
+  parallelism: 6
+  backoffLimit: 2
+  activeDeadlineSeconds: 600      # Tope: 10 minutos
+  ttlSecondsAfterFinished: 900
+  template:
+    metadata:
+      labels:
+        app: stress-carga
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        nodeTaintsPolicy: Honor   # No cuenta el control-plane en el reparto
+        labelSelector:
+          matchLabels:
+            app: stress-carga
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: stress-container
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: DURACION, value: "300"}   # Segundos de carga
+        - {name: MEMORIA_MB, value: "300"} # MiB que ocupa cada pod
+        command:
+        - sh
+        - -c
+        - |
+          echo "Ocupando ${MEMORIA_MB} MiB en $(hostname)"
+          dd if=/dev/zero of=/ram/relleno bs=1M count="$MEMORIA_MB" || exit 1
+          echo "Cargando CPU durante ${DURACION} s"
+          timeout "$DURACION" sha256sum /dev/zero &
+          timeout "$DURACION" sha256sum /dev/zero &
+          wait
+          echo "Terminado"
+        resources:
+          requests: {cpu: 500m, memory: 400Mi}
+          limits: {cpu: 1500m, memory: 450Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
+        volumeMounts:
+        - {name: ram, mountPath: /ram}
+      volumes:
+      - name: ram
+        emptyDir:
+          medium: Memory          # tmpfs: cuenta como memoria del contenedor
+          sizeLimit: 350Mi

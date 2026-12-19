@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='350' viewBox='0 0 760 350' role='img' aria-label='De 6 a 309 pods en unos 90 segundos' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect width='760' height='350' fill='#ffffff'/>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8a897f'/></marker></defs>
+<text x='24' y='30' font-size='15' fill='#191919' font-weight='600' text-anchor='start'>De 6 a 309 pods en unos 90 segundos</text>
+<text x='24' y='50' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Pods de prueba en marcha en los tres workers, según el tiempo de prueba (min:s)</text>
+<path d='M60 310.0H700' fill='none' stroke='#b9b8b0' stroke-width='1' stroke-linejoin='round'/>
+<text x='52' y='314.0' font-size='11' fill='#666666' font-weight='400' text-anchor='end'>0</text>
+<path d='M60 243.3H700' fill='none' stroke='#e3e2dc' stroke-width='1' stroke-linejoin='round'/>
+<text x='52' y='247.3' font-size='11' fill='#666666' font-weight='400' text-anchor='end'>100</text>
+<path d='M60 176.7H700' fill='none' stroke='#e3e2dc' stroke-width='1' stroke-linejoin='round'/>
+<text x='52' y='180.7' font-size='11' fill='#666666' font-weight='400' text-anchor='end'>200</text>
+<path d='M60 110.0H700' fill='none' stroke='#e3e2dc' stroke-width='1' stroke-linejoin='round'/>
+<text x='52' y='114.0' font-size='11' fill='#666666' font-weight='400' text-anchor='end'>300</text>
+<text x='60.0' y='328' font-size='11' fill='#666666' font-weight='400' text-anchor='middle'>0:00</text>
+<text x='213.6' y='328' font-size='11' fill='#666666' font-weight='400' text-anchor='middle'>0:30</text>
+<text x='367.2' y='328' font-size='11' fill='#666666' font-weight='400' text-anchor='middle'>1:00</text>
+<text x='520.8' y='328' font-size='11' fill='#666666' font-weight='400' text-anchor='middle'>1:30</text>
+<text x='674.4' y='328' font-size='11' fill='#666666' font-weight='400' text-anchor='middle'>2:00</text>
+<path d='M60 104.0H700' fill='none' stroke='#666666' stroke-width='1.25' stroke-linejoin='round' stroke-dasharray='5 4'/>
+<text x='66' y='96.0' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Tope: 309 plazas (303 de relleno y 6 web)</text>
+<path d='M60.0 306.0L106.1 284.7L147.0 244.7L182.9 239.3L203.4 239.3L254.6 226.7L290.4 184.7L326.2 172.7L351.8 172.7L408.2 158.0L449.1 108.7L479.8 106.0L490.1 106.0L525.9 104.0L556.6 104.0L597.6 104.0L643.7 104.0L689.8 104.0' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='182.9' cy='239.3' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='190.9' y='259.3' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>100 de relleno</text>
+<circle cx='326.2' cy='172.7' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='334.2' y='192.7' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>200 de relleno</text>
+<text x='556.6' y='130.0' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Otros 27 en Pending</text>
+</svg>

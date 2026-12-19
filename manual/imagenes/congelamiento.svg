@@ -1,0 +1,36 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='320' viewBox='0 0 760 320' role='img' aria-label='Por qué no saltó la protección de memoria' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect width='760' height='320' fill='#ffffff'/>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8a897f'/></marker></defs>
+<text x='24' y='30' font-size='15' fill='#191919' font-weight='600' text-anchor='start'>Por qué no saltó la protección de memoria</text>
+<text x='24' y='50' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Es la explicación más probable; no está comprobada</text>
+<path d='M236 112H268' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M492 112H524' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M630 152V196' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M524 238H492' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M268 238H236' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<rect x='24' y='72' width='212' height='80' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='38' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>1. Entran pods</text>
+<text x='38' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Uno cada 10 segundos,</text>
+<text x='38' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>de 200 MiB cada uno</text>
+<rect x='268' y='72' width='224' height='80' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='282' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>2. Quedan 476 MiB</text>
+<text x='282' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>El umbral es 100 MiB:</text>
+<text x='282' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>todavía no se expulsa</text>
+<rect x='524' y='72' width='212' height='80' rx='8' fill='#c62f30' fill-opacity='0.1' stroke='#c62f30' stroke-width='2'/>
+<text x='538' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>3. El nodo se ahoga</text>
+<text x='538' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>No había memoria</text>
+<text x='538' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>reservada al sistema</text>
+<rect x='524' y='196' width='212' height='84' rx='8' fill='#f47230' fill-opacity='0.1' stroke='#f47230' stroke-width='2'/>
+<text x='538' y='219' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>4. Pasa a NotReady</text>
+<text x='538' y='238' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>El tráfico web va</text>
+<text x='538' y='256' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>a los otros workers</text>
+<rect x='268' y='196' width='224' height='84' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='282' y='219' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>5. La carga caduca</text>
+<text x='282' y='238' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Cada pod termina solo</text>
+<text x='282' y='256' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>y libera su memoria</text>
+<rect x='24' y='196' width='212' height='84' rx='8' fill='#257de0' fill-opacity='0.1' stroke='#257de0' stroke-width='2'/>
+<text x='38' y='219' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>6. El nodo vuelve</text>
+<text x='38' y='238' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Con una fuga real</text>
+<text x='38' y='256' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>podría no volver</text>
+<text x='24' y='306' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>No hubo OOM, ni expulsiones, ni alertas.</text>
+</svg>

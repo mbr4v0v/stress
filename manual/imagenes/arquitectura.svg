@@ -1,0 +1,36 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='396' viewBox='0 0 760 396' role='img' aria-label='Qué corre en cada nodo durante las pruebas' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect width='760' height='396' fill='#ffffff'/>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8a897f'/></marker></defs>
+<text x='24' y='30' font-size='15' fill='#191919' font-weight='600' text-anchor='start'>Qué corre en cada nodo durante las pruebas</text>
+<rect x='24' y='52' width='440' height='86' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='38' y='75' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>control1 (control-plane)</text>
+<text x='38' y='94' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>API, etcd y scheduler</text>
+<text x='38' y='112' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>pantalla.py y pruebas.sh: miden y lanzan la carga</text>
+<rect x='520' y='52' width='216' height='86' rx='8' fill='#257de0' fill-opacity='0.1' stroke='#257de0' stroke-width='2'/>
+<text x='534' y='75' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>Sonda (en control1)</text>
+<text x='534' y='94' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Unas 2 peticiones por</text>
+<text x='534' y='112' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>segundo a la web</text>
+<path d='M628 138V172H136V204' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<rect x='24' y='204' width='224' height='124' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='38' y='227' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>worker1</text>
+<text x='38' y='246' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>2 réplicas web</text>
+<text x='38' y='264' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Relleno hasta 110 pods</text>
+<text x='38' y='282' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Carga de CPU</text>
+<text x='38' y='300' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Servicios propios</text>
+<path d='M628 138V172H380V204' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<rect x='268' y='204' width='224' height='124' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='282' y='227' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>worker2</text>
+<text x='282' y='246' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>2 réplicas web</text>
+<text x='282' y='264' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Relleno hasta 110 pods</text>
+<text x='282' y='282' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Carga de CPU</text>
+<text x='282' y='300' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Servicios propios</text>
+<path d='M628 138V172H624V204' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<rect x='512' y='204' width='224' height='124' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='526' y='227' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>worker3</text>
+<text x='526' y='246' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>2 réplicas web</text>
+<text x='526' y='264' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Relleno hasta 110 pods</text>
+<text x='526' y='282' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Carga de CPU y memoria</text>
+<text x='526' y='300' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Servicios propios</text>
+<text x='24' y='356' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Las flechas son las peticiones web. Los pods de prueba tienen menos prioridad</text>
+<text x='24' y='374' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>que los servicios propios, así que ceden su sitio si hace falta.</text>
+</svg>

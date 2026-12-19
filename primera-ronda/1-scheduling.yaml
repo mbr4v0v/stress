@@ -1,0 +1,52 @@
+# Fase 1: estrés del plano de control (scheduler, kubelet, containerd, CNI).
+# Crea 250 pods ligeros en tandas de 50. No carga CPU ni memoria.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stress-test
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stress-scheduling
+  namespace: stress-test
+spec:
+  completions: 250                # Número total de pods
+  parallelism: 50                 # Pods simultáneos
+  backoffLimit: 10                # Aborta si fallan más de 10 pods
+  activeDeadlineSeconds: 1200     # Tope: 20 minutos
+  ttlSecondsAfterFinished: 900    # Se borra solo 15 minutos después de terminar
+  template:
+    metadata:
+      labels:
+        app: stress-scheduling
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      topologySpreadConstraints:  # Reparte los pods entre los workers
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels:
+            app: stress-scheduling
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: stress-container
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
+        command: ["sleep", "60"]
+        resources:
+          requests: {cpu: 10m, memory: 8Mi}
+          limits: {cpu: 50m, memory: 32Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]

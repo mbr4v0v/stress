@@ -1,0 +1,39 @@
+# Memoria al límite, solo en worker3: cada 10 s entra un pod que ocupa 200 MiB.
+# backoffLimit 0: a la primera expulsión u OOM, el Job se detiene y libera todo.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: memoria-max
+  namespace: pruebas-estres
+spec:
+  completionMode: Indexed
+  completions: 14
+  parallelism: 14
+  backoffLimit: 0
+  activeDeadlineSeconds: 420
+  template:
+    metadata:
+      labels: {app: memoria-max}
+    spec:
+      restartPolicy: Never
+      priorityClassName: prueba-relleno
+      nodeSelector: {kubernetes.io/hostname: worker3}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: memoria
+        image: busybox:1.37
+        # tail guarda en memoria propia lo que recibe mientras la entrada siga abierta
+        command:
+        - sh
+        - -c
+        - |
+          set -o pipefail
+          sleep $((JOB_COMPLETION_INDEX * 10))
+          echo "pod $JOB_COMPLETION_INDEX: ocupando 200 MiB"
+          (head -c 209715200 /dev/zero; sleep 240) | tail > /dev/null
+        resources:
+          requests: {cpu: 10m, memory: 16Mi}
+          limits: {memory: 450Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}

@@ -1,0 +1,34 @@
+# Relleno: pods vacíos para agotar las plazas. Empieza en 0; pruebas.sh lo escala.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: relleno
+  namespace: pruebas-estres
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: relleno}
+  template:
+    metadata:
+      labels: {app: relleno}
+    spec:
+      priorityClassName: prueba-relleno
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 1
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels: {app: relleno}
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: relleno
+        image: busybox:1.37
+        command: ["sleep", "86400"]
+        resources:
+          requests: {cpu: 5m, memory: 8Mi}
+          limits: {memory: 16Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}

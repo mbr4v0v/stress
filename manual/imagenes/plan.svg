@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='220' viewBox='0 0 760 220' role='img' aria-label='Próxima ronda: proteger primero, llenar después' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<rect width='760' height='220' fill='#ffffff'/>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8a897f'/></marker></defs>
+<text x='24' y='30' font-size='15' fill='#191919' font-weight='600' text-anchor='start'>Próxima ronda: proteger primero, llenar después</text>
+<text x='24' y='50' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Pendiente: nada de esto se ha ejecutado</text>
+<path d='M180 120H208' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M364 120H392' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<path d='M548 120H576' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-linejoin='round' marker-end='url(#f)'/>
+<rect x='24' y='72' width='156' height='96' rx='8' fill='#257de0' fill-opacity='0.1' stroke='#257de0' stroke-width='2'/>
+<text x='38' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>A. Proteger</text>
+<text x='38' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>6 GiB por worker</text>
+<text x='38' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Reservar memoria</text>
+<text x='38' y='150' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>240 pods por nodo</text>
+<rect x='208' y='72' width='156' height='96' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='222' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>B. Comprobar</text>
+<text x='222' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Repetir la prueba</text>
+<text x='222' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>de memoria</text>
+<rect x='392' y='72' width='156' height='96' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='406' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>C y D. Más pods</text>
+<text x='406' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Unos 690 pods</text>
+<text x='406' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Borrar y recrear</text>
+<rect x='576' y='72' width='156' height='96' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='590' y='95' font-size='13' fill='#191919' font-weight='600' text-anchor='start'>E y F. Servicio</text>
+<text x='590' y='114' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Actualizar en vivo</text>
+<text x='590' y='132' font-size='12' fill='#191919' font-weight='400' text-anchor='start'>Simular caídas</text>
+<text x='24' y='198' font-size='12' fill='#666666' font-weight='400' text-anchor='start'>Sin la fase A, llenar más los nodos podría congelar los tres a la vez.</text>
+</svg>

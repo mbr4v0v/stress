@@ -1,0 +1,103 @@
+# Base: namespace, prioridades bajas, servicio web con réplicas y sonda que cuenta fallos.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pruebas-estres
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: prueba-relleno
+value: -10                      # Cede el sitio a cualquier otro pod
+preemptionPolicy: Never
+description: Pods de relleno de las pruebas de estrés
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: prueba-web
+value: -5                       # Puede desalojar relleno, nunca tus servicios
+description: Servicio web de las pruebas de estrés
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: pruebas-estres
+spec:
+  replicas: 6
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      priorityClassName: prueba-web
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels: {app: web}
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: web
+        image: busybox:1.37
+        command: ["sh", "-c", "hostname > /www/index.html; exec httpd -f -p 8080 -h /www"]
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet: {path: /, port: 8080}
+          periodSeconds: 5
+        resources:
+          requests: {cpu: 10m, memory: 8Mi}
+          limits: {memory: 32Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+        volumeMounts:
+        - {name: www, mountPath: /www}
+      volumes:
+      - name: www
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: pruebas-estres
+spec:
+  selector: {app: web}
+  ports:
+  - {port: 80, targetPort: 8080}
+---
+# La sonda vive en el control-plane para sobrevivir a la caída de los workers.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sonda
+  namespace: pruebas-estres
+  labels: {app: sonda}
+spec:
+  nodeSelector: {kubernetes.io/hostname: control1}
+  tolerations:
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 2
+  securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+  containers:
+  - name: sonda
+    image: busybox:1.37
+    command:
+    - sh
+    - -c
+    - |
+      while true; do
+        if r=$(wget -q -T 1 -O- http://web 2>/dev/null); then echo "OK $r"; else echo "FALLO"; fi
+        sleep 0.5
+      done
+    resources:
+      requests: {cpu: 10m, memory: 8Mi}
+      limits: {cpu: 100m, memory: 32Mi}
+    securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
